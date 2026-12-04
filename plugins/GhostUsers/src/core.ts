@@ -32,6 +32,7 @@ export type Opts = {
     hideMentions?: boolean;
     hideDMRow?: boolean;
     hideAvatar?: boolean;
+    hideActivity?: boolean;
 };
 
 export const OPT_KEYS = [
@@ -43,6 +44,7 @@ export const OPT_KEYS = [
     "hideMentions",
     "hideDMRow",
     "hideAvatar",
+    "hideActivity",
 ] as const;
 
 type Store = {
@@ -74,6 +76,7 @@ export function initStorage() {
         hideMentions: true,
         hideDMRow: false,
         hideAvatar: true,
+        hideActivity: true,
     };
     for (const key of OPT_KEYS) store.defaults[key] ??= key !== "hideDMRow";
 
