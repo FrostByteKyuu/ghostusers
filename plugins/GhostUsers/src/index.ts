@@ -11,6 +11,7 @@ import { startSonar } from "./sonar";
 import Settings from "./Settings";
 import { patchDMList } from "./dmlist";
 import { patchAvatars } from "./avatars";
+import { patchActivity } from "./activity";
 
 let patches: (() => void)[] = [];
 
@@ -25,6 +26,7 @@ export const onLoad = () => {
     patchStores(patches);
     patchDMList(patches);
     patchAvatars(patches);
+    patchActivity(patches);
     patchUserSheet(patches);
     setUpMute();
 
