@@ -13,6 +13,7 @@ import { CHANGELOG, VERSION } from "./changelog";
 import { applyMute } from "./mute";
 import { refreshDMList } from "./dmlist";
 import { refreshAvatars } from "./avatars";
+import { refreshActivity } from "./activity";
 
 const { FormSection, FormRow, FormSwitchRow, FormInput, FormDivider, FormText } = Forms;
 const { ScrollView, View } = General;
@@ -26,6 +27,7 @@ const LABELS: Record<string, [string, string]> = {
     hideMentions: ["Tags & replies", "Also hide messages that tag or reply to them"],
     hideDMRow: ["Hide from DM list", "Remove your one-on-one chat with them from the DM list"],
     hideAvatar: ["Hide profile picture", "Show the plain default picture instead of theirs"],
+    hideActivity: ["Hide activity", "Hide what they are playing or doing (game cards, Active Now)"],
 };
 
 const el = React.createElement;
@@ -85,7 +87,7 @@ export default function Settings() {
             el(FormRow, {
                 label: name,
                 subLabel: expanded ? id : `${on} of ${OPT_KEYS.length} switches on`,
-                leading: (rec.hideAvatar ?? store.defaults.hideAvatar) ? el(FormRow.Icon, { source: getAssetIDByName("ic_person") }) : el(Avatar, { id }),
+                leading: (rec. ?? store.defaults.) ? el(FormRow.Icon, { source: getAssetIDByName("ic_person") }) : el(Avatar, { id }),
                 trailing: el(FormRow.Arrow, null),
                 onPress: () => setOpen(expanded ? null : id),
             }),
@@ -101,7 +103,8 @@ export default function Settings() {
                                 store.users = { ...store.users, [id]: { ...rec, [key]: v } };
                                 if (key === "autoVoiceMute") applyMute(id, v);
                                 if (key === "hideDMRow") refreshDMList();
-                                if (key === "hideAvatar") refreshAvatars();
+                                if (key === "") refreshAvatars();
+                                if (key === "hideActivity") refreshActivity();
                             },
                         }),
                     ),
