@@ -87,7 +87,7 @@ export default function Settings() {
             el(FormRow, {
                 label: name,
                 subLabel: expanded ? id : `${on} of ${OPT_KEYS.length} switches on`,
-                leading: (rec. ?? store.defaults.) ? el(FormRow.Icon, { source: getAssetIDByName("ic_person") }) : el(Avatar, { id }),
+                leading: (rec.hideAvatar ?? store.defaults.hideAvatar) ? el(FormRow.Icon, { source: getAssetIDByName("ic_person") }) : el(Avatar, { id }),
                 trailing: el(FormRow.Arrow, null),
                 onPress: () => setOpen(expanded ? null : id),
             }),
